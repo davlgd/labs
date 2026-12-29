@@ -1,17 +1,20 @@
 <div class="page">
   <h1 class="archive-title">{{ page.title }}</h1>
 {% if page.description %}<div class="section-lede">{{ page.description }}</div>{% endif %}
-{% if site.projects %}
+{% if not site.projects %}
+  <p class="section-lede">Selected projects · <a class="btn" href="{{ site.params.socials.github }}?tab=repositories">All repositories on GitHub ↗</a></p>
+{% endif %}
   <div class="projects-grid">
-{% for p in site.projects %}
+{% for p in site.projects | default(page.params.fallbackProjects) %}
     <a class="proj reveal" href="{{ p.url }}" target="_blank" rel="noopener">
       <div class="proj-head">
         <div class="proj-name">{{ p.name }}</div>
-        {% if p.stars > 0 %}<div class="proj-stars">{{ p.stars }}</div>{% endif %}
+        {% if p.stars and p.stars > 0 %}<div class="proj-stars">{{ p.stars }}</div>{% endif %}
       </div>
-      <div class="proj-desc">{{ p.desc }}</div>
+      {% if p.desc and p.desc != "null" %}<div class="proj-desc">{{ p.desc }}</div>{% endif %}
+{% if p.status %}
       <div class="proj-meta">
-        {% if p.tag %}<span class="tag-pill">#{{ p.tag }}</span>{% endif %}
+        {% if p.tag and p.tag != "null" %}<span class="tag-pill">#{{ p.tag }}</span>{% endif %}
         <span class="status {{ p.status }}">
           {% if p.status == "active" %}● active
           {% elif p.status == "inactive" %}◐ inactive
@@ -21,12 +24,8 @@
         </span>
         <span class="year">since {{ p.year }}</span>
       </div>
+{% endif %}
     </a>
 {% endfor %}
   </div>
-{% elif site.projects_error %}
-  <div class="section-lede">⚠ Could not fetch projects from GitHub: {{ site.projects_error }}</div>
-{% else %}
-  <div class="section-lede">No projects found.</div>
-{% endif %}
 </div>

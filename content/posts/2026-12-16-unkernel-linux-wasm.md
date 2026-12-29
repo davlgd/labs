@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2026-12-16T13:37:00Z
 title: "unkernel: Linux boots in a second, wherever Node runs"
-description: "Linux, one npx away"
+description: "How unkernel runs Linux in Node.js and the browser, with a WebAssembly kernel and a Zig emulator for unmodified Arm64 programs."
+subtitle: "Linux, one npx away"
 tags:
   - Linux
   - WASM

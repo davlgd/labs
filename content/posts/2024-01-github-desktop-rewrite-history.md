@@ -22,7 +22,7 @@ But on a daily basis, you want to be efficient. Unfortunately, my brain is not w
 
 Thus, I tend to look for palliatives to balance things out. One is to use a graphical interface (GUI) for `git`. There are lots of them out there, but as I just said, I'm a [KISS](https://en.wikipedia.org/wiki/KISS_principle) made man. As I participate on several (personal and work) projects on GitHub, I use their [Desktop client](https://desktop.github.com/) which has the advantage of being [open source](https://github.com/desktop/desktop) and cross-platform (so do I).
 
-For some `git` actions [I prefer to use command line](2023-12-github-gitlab-framagit) or an [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment). On the other hand, to open a repository, select a branch, commit and pull/push, GitHub Desktop is often my swiftest way to do things. And recently, I discovered it could help me with one of my favorite activities: rewriting `git` history.
+For some `git` actions [I prefer to use command line](/posts/2023-12-github-gitlab-framagit/) or an [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment). On the other hand, to open a repository, select a branch, commit and pull/push, GitHub Desktop is often my swiftest way to do things. And recently, I discovered it could help me with one of my favorite activities: rewriting `git` history.
 
 ![Git: squash your commits!](/images/2024-01-git-squash.webp)
 

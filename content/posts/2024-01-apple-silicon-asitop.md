@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2024-01-17T13:37:00Z
 title: "asitop: monitor your Apple Silicon SoC, power consumption included"
-description: "How low is it?"
+description: "Use asitop on macOS to monitor Apple Silicon CPU and GPU load, clock speeds, power consumption and thermal throttling from a terminal."
+subtitle: "How low is it?"
 tags:
   - Apple
   - macOS
@@ -31,3 +32,5 @@ sudo asitop
 You also get information about RAM or Apple Neural Engine (ANE) usage. One of the interesting pieces of information provided is the real-time power usage of the CPU, GPU, ANE and of the whole package. If the chip is throttling (because it's too hot), you'll be notified.
 
 Finally, two things are missing: temperature and fan speed. Let's hope it's planned for a future release.
+
+**Further reading** · [Using asitop to see how taskpolicy schedules work on Apple Silicon](/posts/2025-12-17-taskpolicy-macos/)

@@ -1,7 +1,8 @@
 {% include "partials/_doc_open.html" %}
 <div class="page">
   <div class="article-frame">
-    <div class="toc-stack">
+    <details class="toc-stack">
+      <summary>{% if page.toc %}Contents &amp; {% endif %}post details</summary>
       {% if page.toc %}
       <aside class="toc">
         <div class="toc-head">contents</div>
@@ -19,11 +20,18 @@
         <a class="rail-link mono" href="{{ site.params.editBaseUrl }}{{ page.file.path }}" target="_blank" rel="noopener">▸ edit on github</a>
         {% endif %}
       </aside>
-    </div>
+    </details>
 
     <article class="article">
       <h1>{{ page.title }}</h1>
-      {% if page.description %}<p class="article-lede reveal">{{ page.description }}</p>{% endif %}
+      <div class="article-meta">
+        <a rel="author" href="{{ site.params.author.url }}">{{ site.params.author.name }}</a>
+        <time datetime="{{ page.date | format_date("2006-01-02T15:04:05Z07:00") }}">{{ page.date | format_date("Jan 2, 2006") }}</time>
+{% for tag in page.tags %}
+        <a class="pill" href="/tags/{{ tag | slugify }}/">#{{ tag | lower }}</a>
+{% endfor %}
+      </div>
+      {% if page.description %}<p class="article-lede">{{ page.params.subtitle | default(page.description) }}</p>{% endif %}
       {{ page.content }}
 
       <div class="share-bar">

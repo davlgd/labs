@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2024-03-04T13:37:00Z
 title: "Having fun with (Franken)PHP"
-description: "No dangerous code has been resurrected for this article"
+description: "Run PHP from the command line, package scripts as PHAR archives and serve a PHP application with Caddy and FrankenPHP."
+subtitle: "No dangerous code has been resurrected for this article"
 tags:
   - PHP
   - Caddy

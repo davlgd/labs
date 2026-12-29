@@ -87,7 +87,8 @@
 
   // ── Reveal on scroll ─────────────────────────────────────
   const reveals = document.querySelectorAll(".reveal");
-  if (reveals.length) {
+  if (reveals.length && "IntersectionObserver" in window) {
+    root.classList.add("reveal-enabled");
     const vh = window.innerHeight || 800;
     reveals.forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -188,6 +189,12 @@
   }
 
   // ── Article TOC active state ─────────────────────────────
+  const outline = document.querySelector("details.toc-stack");
+  if (outline) {
+    const wide = window.matchMedia("(min-width: 981px)");
+    outline.open = wide.matches;
+    wide.addEventListener("change", () => { outline.open = wide.matches; });
+  }
   const tocLinks = document.querySelectorAll(".toc a[href^='#']");
   if (tocLinks.length) {
     const headings = Array.from(tocLinks).map((a) => document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
@@ -209,25 +216,77 @@
   const overlay = document.getElementById("kbarOverlay");
   const kbarInput = document.getElementById("kbarInput");
   const kbarItems = overlay ? Array.from(overlay.querySelectorAll(".kbar-item")) : [];
-  const kbarEmpty = document.getElementById("kbarEmpty");
+  const kbarStatus = document.getElementById("kbarStatus");
   let kbarSel = 0;
+
+  // Verne's plain-text extraction also strips underscores in inline code.
+  const matchesSearch = (text, needle) => text.includes(needle) ||
+    (needle.includes("_") && /[a-z0-9]/.test(needle) &&
+      text.replaceAll("_", "").includes(needle.replaceAll("_", "")));
+  // Keep the five recent shortcuts inline and reuse the search page on first use.
+  let archiveState = "idle";
+  const loadArchive = async () => {
+    if (archiveState === "ready" || archiveState === "loading") return;
+    archiveState = "loading";
+    try {
+      let results = document.getElementById("searchResults");
+      if (!results) {
+        const response = await fetch("/search/");
+        if (!response.ok) throw new Error("Search unavailable");
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        results = doc.getElementById("searchResults");
+      }
+      if (!results) throw new Error("Missing search index");
+      const byUrl = new Map(kbarItems.map(item => [item.dataset.url, item]));
+      const list = overlay.querySelector(".kbar-list");
+      for (const row of results.querySelectorAll(".file-row")) {
+        const url = row.getAttribute("href");
+        const title = row.querySelector(".name .title").textContent;
+        let item = byUrl.get(url);
+        if (!item) {
+          item = document.createElement("div");
+          item.className = "kbar-item kbar-only-search";
+          item.dataset.url = url;
+          item.innerHTML = '<span class="icn">≡</span><span class="lbl"></span>';
+          item.querySelector(".lbl").textContent = title;
+          const date = document.createElement("span");
+          date.className = "sub";
+          date.textContent = row.querySelector(".date-cell").textContent;
+          item.querySelector(".lbl").append(date);
+          bindKbarItem(item);
+          kbarItems.push(item);
+          list.append(item);
+        }
+        item.dataset.search = [title, row.querySelector(".name > span").textContent,
+          row.dataset.tags.replaceAll(",", " "), row.dataset.excerpt, row.dataset.content].join(" ");
+      }
+      archiveState = "ready";
+    } catch {
+      archiveState = "failed";
+    }
+    // New matches may appear before the item selected while the request was pending.
+    if (!overlay.hidden) filterKbar(kbarInput.value, overlay.querySelector(".kbar-item.active"));
+  };
 
   const openKbar = () => {
     if (!overlay) return;
     overlay.hidden = false;
     if (kbarInput) { kbarInput.value = ""; setTimeout(() => kbarInput.focus(), 30); }
     kbarSel = 0;
+    loadArchive();
     filterKbar("");
   };
   const closeKbar = () => { if (overlay) overlay.hidden = true; };
-  const filterKbar = (q) => {
+  const filterKbar = (q, selected = null) => {
     const needle = q.toLowerCase();
     let visible = 0;
+    let selectedIndex = 0;
     kbarItems.forEach((it) => {
       const text = (it.dataset.search || it.textContent).toLowerCase();
       const onlySearch = it.classList.contains("kbar-only-search");
-      const match = needle ? text.includes(needle) : !onlySearch;
+      const match = needle ? matchesSearch(text, needle) : !onlySearch;
       it.classList.toggle("hidden", !match);
+      if (match && it === selected) selectedIndex = visible;
       if (match) visible += 1;
     });
     if (overlay) {
@@ -235,33 +294,39 @@
         el.hidden = !!needle;
       });
     }
-    if (kbarEmpty) kbarEmpty.hidden = visible > 0;
-    setKbarSel(0);
+    if (kbarStatus) {
+      const message = archiveState === "failed" ? "Archive unavailable. Results are limited. Reopen to retry."
+        : archiveState === "loading" && needle ? "Searching the archive…"
+        : visible ? "" : "No matches. Try another query.";
+      if (kbarStatus.textContent !== message) kbarStatus.textContent = message;
+    }
+    setKbarSel(selectedIndex);
   };
   const setKbarSel = (idx) => {
     const visible = kbarItems.filter((it) => !it.classList.contains("hidden"));
+    kbarItems.forEach((it) => it.classList.remove("active"));
     if (!visible.length) return;
     kbarSel = (idx + visible.length) % visible.length;
-    kbarItems.forEach((it) => it.classList.remove("active"));
     visible[kbarSel].classList.add("active");
     visible[kbarSel].scrollIntoView({ block: "nearest" });
   };
 
+  const bindKbarItem = (it) => {
+    it.addEventListener("click", () => {
+      const url = it.dataset.url;
+      if (url) window.location.href = url;
+      closeKbar();
+    });
+    it.addEventListener("mouseenter", () => {
+      const visible = kbarItems.filter((x) => !x.classList.contains("hidden"));
+      const idx = visible.indexOf(it);
+      if (idx >= 0) setKbarSel(idx);
+    });
+  };
   if (overlay) {
     overlay.addEventListener("click", (e) => { if (e.target === overlay) closeKbar(); });
     kbarInput?.addEventListener("input", (e) => filterKbar(e.target.value));
-    kbarItems.forEach((it) => {
-      it.addEventListener("click", () => {
-        const url = it.dataset.url;
-        if (url) window.location.href = url;
-        closeKbar();
-      });
-      it.addEventListener("mouseenter", () => {
-        const visible = kbarItems.filter((x) => !x.classList.contains("hidden"));
-        const idx = visible.indexOf(it);
-        if (idx >= 0) setKbarSel(idx);
-      });
-    });
+    kbarItems.forEach(bindKbarItem);
   }
 
   document.querySelectorAll(".kbar-trigger").forEach((b) => b.addEventListener("click", openKbar));
@@ -335,7 +400,7 @@
       let count = 0;
       titleCache.forEach(({ el, title, id, tags, excerpt, content }) => {
         const haystack = (title + " " + id + " " + tags + " " + excerpt + " " + content).toLowerCase();
-        const match = !needle || haystack.includes(needle);
+        const match = !needle || matchesSearch(haystack, needle);
         el.classList.toggle("hidden", !match);
         if (match) count += 1;
         const titleEl = el.querySelector(".name .title");
@@ -343,7 +408,12 @@
           if (!needle) titleEl.textContent = title;
           else {
             const re = new RegExp("(" + escapeRegex(q) + ")", "ig");
-            titleEl.innerHTML = title.replace(re, "<mark>$1</mark>");
+            titleEl.replaceChildren(...title.split(re).map((part, i) => {
+              if (i % 2 === 0) return part;
+              const mark = document.createElement("mark");
+              mark.textContent = part;
+              return mark;
+            }));
           }
         }
       });

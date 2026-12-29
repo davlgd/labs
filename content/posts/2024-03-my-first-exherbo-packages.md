@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2024-03-17T13:37:00Z
 title: "A road story to my first Exherbo Linux packages"
-description: "My love letter to distributed open source and home made things"
+description: "Follow my first Exherbo Linux package from a personal repository to installing static-web-server with the cargo exlib and Paludis."
+subtitle: "My love letter to distributed open source and home made things"
 tags:
   - Exherbo
   - Linux

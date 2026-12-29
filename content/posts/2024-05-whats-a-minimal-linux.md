@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2024-05-01T13:37:00Z
 title: What's a (minimal) Linux?
-description: KISS Linux, the manual way
+description: "Build a minimal Linux system from a kernel, an initramfs and BusyBox, then boot it in QEMU and measure its memory and storage footprint."
+subtitle: KISS Linux, the manual way
 tags:
   - Linux
   - Tools
@@ -220,3 +221,5 @@ uptime
 It's your first minimal Linux system, it uses less than 15 MB of storage, less than 10 MB of RAM. Have fun with it! 🎉
 
 _PS: You'll find the full script from this guide [here](https://gist.github.com/davlgd/a34d07c767ea4ca923964b31c6d83096)._
+
+**Further reading** · [Compiling a bootable Linux kernel on an RTX 3090](/posts/2026-12-29-linux-kernel-gpu-compiler/)

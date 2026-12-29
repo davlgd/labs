@@ -18,16 +18,16 @@ One thing I like about technology, is how I can discover new things every day, e
 When you create a link to a file, maybe you want the user to open it directly in the browser or to get a download link. By default, the browser will take its own decision, based on MIME type, file extension, etc. But you can send an extra signal, by using the `download` attribute. For example:
 
 ```html
-<a href="/davlgd-lab.webp">Open the image</a>
-<a href="/davlgd-lab.webp" download>Download the image</a>
-<a href="/davlgd-lab.webp" download="image.webp">Download as image.webp</a>
+<a href="/images/2024-02-anchor-a-html.webp">Open the image</a>
+<a href="/images/2024-02-anchor-a-html.webp" download>Download the image</a>
+<a href="/images/2024-02-anchor-a-html.webp" download="image.webp">Download as image.webp</a>
 ```
 
 It gives the following result:
 
-- <a href="/davlgd-lab.webp">Open the image</a>
-- <a href="/davlgd-lab.webp" download>Download the image</a>
-- <a href="/davlgd-lab.webp" download="image.webp">Download as image.webp</a>
+- <a href="/images/2024-02-anchor-a-html.webp">Open the image</a>
+- <a href="/images/2024-02-anchor-a-html.webp" download>Download the image</a>
+- <a href="/images/2024-02-anchor-a-html.webp" download="image.webp">Download as image.webp</a>
 
 Of course, there are some limitations. For example the file must have the same origin as the page, and support for this attribute can vary from one browser to another. But it's a good way to give a hint about what you want.
 
@@ -56,7 +56,7 @@ Cookie: token=<TOKEN>; PHPSESSID=<ID>
 Host: localhost:4242
 Origin: http://localhost:8080
 Ping-From: http://localhost:8080/
-Ping-To: https://labs.davlgd.com/davlgd-lab.webp
+Ping-To: https://labs.davlgd.com/images/2024-02-anchor-a-html.webp
 Sec-Fetch-Dest: empty
 Sec-Fetch-Mode: no-cors
 Sec-Fetch-Site: same-site

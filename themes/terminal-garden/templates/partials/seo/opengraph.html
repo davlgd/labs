@@ -1,8 +1,7 @@
 {% with title = page.display_title | default(site.title) %}
-{% with desc = page.description | default(site.params.tagline) %}
 <meta property="og:type" content="{{ page.og_type }}">
 <meta property="og:title" content="{{ title }}">
-<meta property="og:description" content="{{ desc }}">
+<meta property="og:description" content="{% include "partials/seo/description.html" %}">
 <meta property="og:url" content="{{ page.permalink }}">
 <meta property="og:site_name" content="{{ site.title }}">
 {% if site.language %}
@@ -26,5 +25,4 @@
 <meta property="article:tag" content="{{ tag }}">
 {% endfor %}
 {% endif %}
-{% endwith %}
 {% endwith %}

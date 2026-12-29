@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2024-03-07T13:37:00Z
 title: "Zig and WASM: your best friend here is the compiler"
-description: "WASM is coming... everywhere!"
+description: "Compile C and C++ to WebAssembly with Zig, try WASI and compare the toolchains available for V and Go."
+subtitle: "WASM is coming... everywhere!"
 tags:
   - Go
   - V
@@ -202,7 +203,7 @@ As WASM/WASI (`preview2` was [recently announced](https://bytecodealliance.org/a
 
 ## What about V?
 
-I couldn't end without trying to compile [V](/tags/v) code to WASM through `zig`. For the record, V compiler supports multiple backends (`c`, `go`, `js`, `js_browser`, `js_node`, `js_freestanding`) and `wasm`. Thus, the following `hello.v` file:
+I couldn't end without trying to compile [V](/tags/v/) code to WASM through `zig`. For the record, V compiler supports multiple backends (`c`, `go`, `js`, `js_browser`, `js_node`, `js_freestanding`) and `wasm`. Thus, the following `hello.v` file:
 
 ```v
 fn main() {
@@ -312,3 +313,5 @@ wasmtime analyze.wasm < analyze.go | jq
 ```
 
 Note that the built WASM file is 2.5MB, compared to 3.3/3.4MB with `zig` from C/C++. The binary was 48K in native C++, 177K in native V with JSON module.
+
+**Further reading** · [How unkernel runs Linux in WebAssembly with an Arm64 emulator written in Zig](/posts/2026-12-16-unkernel-linux-wasm/)

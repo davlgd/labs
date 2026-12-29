@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2026-12-29T14:42:00Z
 title: "Compile the Linux kernel with a GPU? Wait a minute"
-description: "Half a second, and then?"
+description: "I tested gpucc on an RTX 3090 to see what the Linux kernel benchmark measures, what linking adds and how the CPU compiler FTLC compares."
+subtitle: "Half a second, and then?"
 tags:
   - Compiler
   - Linux

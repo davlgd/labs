@@ -4,7 +4,7 @@ pubDatetime: 2025-05-06T13:37:00Z
 title: Back to write
 description: But not to basics
 tags:
-  - blog
+  - Blog
 ogImage: /images/2025-05-office-ia-coffee.webp
 draft: false
 ---

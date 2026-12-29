@@ -18,6 +18,25 @@
 
 [advanced]
 
+# Paths still requested by crawlers after the AstroPaper migration.
+[[advanced.redirects]]
+host = "labs.davlgd.com"
+source = "/favicon.ico"
+destination = "https://labs.davlgd.com/favicon.svg"
+kind = 301
+
+[[advanced.redirects]]
+host = "labs.davlgd.com"
+source = "/_astro/2024-03-fun-php.CYsDLox_.webp"
+destination = "https://labs.davlgd.com/images/2024-03-fun-php.webp"
+kind = 301
+
+[[advanced.redirects]]
+host = "labs.davlgd.com"
+source = "/_astro/2024-03-franken-php.BsSP4urh_Z2iCSPf.webp.webp"
+destination = "https://labs.davlgd.com/images/2024-03-franken-php.webp"
+kind = 301
+
 # Feed was renamed: AstroPaper served /rss.xml, Verne serves /index.xml
 [[advanced.redirects]]
 host = "labs.davlgd.fr"

@@ -1,4 +1,4 @@
-<meta name="description" content="{{ page.description | default(site.params.tagline) }}">
+<meta name="description" content="{% include "partials/seo/description.html" %}">
 <link rel="canonical" href="{{ page.permalink }}">
 <meta name="generator" content="{{ site.generator | default("Verne") }}">
 {% if site.params.themeColor is defined %}

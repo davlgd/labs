@@ -22,7 +22,7 @@ params:
   handle: davlgd
   githubUser: davlgd
   # projectsTopic: showcase  # if set, only repos with this GitHub topic
-  tagline: The tech lab, where I break, build & learn things
+  tagline: David Legrand’s hands-on experiments with Linux, command-line tools, programming languages and embedded hardware, with code and measurements.
   defaultOgImage: /og-default.png
   themeColor: "#3b82f6"
   author:

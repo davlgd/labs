@@ -1,7 +1,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% if page.is_home %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+<title>{% if page.is_home %}{{ site.title }} · Linux, hardware and developer tools by {{ site.params.author.name }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
 
 {% include "partials/seo/meta.html" %}
 

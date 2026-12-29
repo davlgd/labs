@@ -2,14 +2,15 @@
 author: davlgd
 pubDatetime: 2026-12-02T13:37:00Z
 title: "Wi-Fi 6 Target Wake Time (TWT) on ESP32-C5: a hands-on test"
-description: "See you in eight seconds"
+description: "I tested Wi-Fi 6 Target Wake Time on the ESP32-C5. A two-second interval held for ten minutes. Four of five eight-second tests dropped the connection."
+subtitle: "See you in eight seconds"
 tags:
   - Hardware
   - Tutorials
 ogImage: /images/2026-12-esp32-c5-target-wake-time.webp
 ---
 
-In [last week's post](/posts/2026-11-25-esp32-chips-comparison/), the ESP32-C5 was the only one of the thirteen chips with 5 GHz Wi-Fi. It also speaks Wi-Fi 6, with a feature made for battery-powered devices: [Target Wake Time](https://en.wikipedia.org/wiki/Wi-Fi_6#Technical_improvements) (TWT).
+In [my comparison of thirteen ESP32 chips](/posts/2026-11-25-esp32-chips-comparison/), the ESP32-C5 was the only one of the thirteen chips with 5 GHz Wi-Fi. It also speaks Wi-Fi 6, with a feature made for battery-powered devices: [Target Wake Time](https://en.wikipedia.org/wiki/Wi-Fi_6#Technical_improvements) (TWT).
 
 The idea fits in one line: the device and the router agree on when to talk, and the device sleeps the rest of the time. On paper. So I asked my own router what it would accept.
 

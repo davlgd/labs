@@ -2,7 +2,8 @@
 author: davlgd
 pubDatetime: 2026-11-25T13:37:00Z
 title: "ESP32 in 2026: thirteen chips behind one name"
-description: "Pick a letter"
+description: "Compare thirteen Espressif chips by CPU, Wi-Fi, Bluetooth and memory, then see which ESP32 boards can run Linux."
+subtitle: "Pick a letter"
 tags:
   - Hardware
   - Tools
@@ -99,7 +100,7 @@ esp32h4
 Reading the chart for a few common needs:
 
 - a sensor on Wi-Fi 6: the C6, or the C61 on a module fitted with PSRAM
-- anything on 5 GHz: the C5, the only one of the thirteen
+- anything on 5 GHz: the C5, the only one of the thirteen. Here’s [how its Wi-Fi 6 Target Wake Time performed on my router](/posts/2026-12-02-esp32-c5-target-wake-time/)
 - a Zigbee, Thread or Matter over Thread sensor that needs no Wi-Fi: the H2
 - a Matter device with both Wi-Fi and Thread: the C6, the C5 or the S31
 - a screen, a camera or a small model: the S3, or the S31 for Wi-Fi 6 and Ethernet

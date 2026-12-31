@@ -994,6 +994,21 @@ mark { background: var(--accent); color: var(--accent-fg); padding: 0 2px; borde
   .foot { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
   .notfound { padding: 36px 0; }
 }
+/* Phones: the posts come right after the hero and the tag filter, the other panes follow. */
+@media (max-width: 760px) {
+  .home { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .home > .hero-grid, .home > .dash-row { display: contents; }
+  /* The latest post is right below: its button would only add a line. */
+  .home .hero-actions .primary { display: none; }
+  .home .filter-pane { order: 1; }
+  .home > .pane { order: 2; }
+  .home .hero-grid > .pane + .pane { order: 3; }
+  .home .stat-pane { order: 4; }
+  .home .spark-pane { order: 5; }
+  .home .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+  .home .filter-chips::-webkit-scrollbar { display: none; }
+  .home .chip { flex-shrink: 0; padding: 7px 10px; }
+}
 /* Smallest phones: keep the hero title on three lines while it types */
 @media (max-width: 340px) {
   .hero-main h1 { font-size: 25px; }

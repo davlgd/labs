@@ -215,14 +215,27 @@
   // ── Command palette ───────────────────────────────────────
   const overlay = document.getElementById("kbarOverlay");
   const kbarInput = document.getElementById("kbarInput");
-  const kbarItems = overlay ? Array.from(overlay.querySelectorAll(".kbar-item")) : [];
+  let kbarItems = overlay ? Array.from(overlay.querySelectorAll(".kbar-item")) : [];
   const kbarStatus = document.getElementById("kbarStatus");
+  const kbarList = overlay?.querySelector(".kbar-list");
+  // Posts in date order: the five recent ones, then the archive once loaded.
+  let kbarPosts = kbarItems.filter((it) => it.dataset.url?.startsWith("/posts/") && it.dataset.url !== "/posts/");
+  const kbarNav = kbarItems.filter((it) => !kbarPosts.includes(it));
   let kbarSel = 0;
 
   // Verne's plain-text extraction also strips underscores in inline code.
   const matchesSearch = (text, needle) => text.includes(needle) ||
     (needle.includes("_") && /[a-z0-9]/.test(needle) &&
       text.replaceAll("_", "").includes(needle.replaceAll("_", "")));
+  const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Lower is better: whole word in the title, then the first field that matches.
+  // Fields go from title to file name, tags, description and full text.
+  const searchRank = (fields, needle) => {
+    const word = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex(needle)}(?![\\p{L}\\p{N}])`, "u");
+    if (word.test(fields[0].toLowerCase())) return -1;
+    const index = fields.findIndex((field) => matchesSearch(field.toLowerCase(), needle));
+    return index < 0 ? fields.length : index;
+  };
   // Keep the five recent shortcuts inline and reuse the search page on first use.
   let archiveState = "idle";
   const loadArchive = async () => {
@@ -238,7 +251,7 @@
       }
       if (!results) throw new Error("Missing search index");
       const byUrl = new Map(kbarItems.map(item => [item.dataset.url, item]));
-      const list = overlay.querySelector(".kbar-list");
+      const posts = [];
       for (const row of results.querySelectorAll(".file-row")) {
         const url = row.getAttribute("href");
         const title = row.querySelector(".name .title").textContent;
@@ -254,18 +267,19 @@
           date.textContent = row.querySelector(".date-cell").textContent;
           item.querySelector(".lbl").append(date);
           bindKbarItem(item);
-          kbarItems.push(item);
-          list.append(item);
         }
-        item.dataset.search = [title, row.querySelector(".name > span").textContent,
-          row.dataset.tags.replaceAll(",", " "), row.dataset.excerpt, row.dataset.content].join(" ");
+        item.searchFields = [title, row.querySelector(".name > span").textContent,
+          row.dataset.tags.replaceAll(",", " "), row.dataset.excerpt, row.dataset.content];
+        item.dataset.search = item.searchFields.join(" ");
+        posts.push(item);
       }
+      kbarPosts = posts;
       archiveState = "ready";
     } catch {
       archiveState = "failed";
     }
-    // New matches may appear before the item selected while the request was pending.
-    if (!overlay.hidden) filterKbar(kbarInput.value, overlay.querySelector(".kbar-item.active"));
+    // Keep an item chosen while the request was pending; otherwise select the best match.
+    if (!overlay.hidden) filterKbar(kbarInput.value, kbarSel > 0 ? overlay.querySelector(".kbar-item.active") : null);
   };
 
   const openKbar = () => {
@@ -281,6 +295,11 @@
     const needle = q.toLowerCase();
     let visible = 0;
     let selectedIndex = 0;
+    const rank = new Map(kbarPosts.map((it) => [it, needle
+      ? searchRank(it.searchFields || [it.querySelector(".lbl").firstChild.textContent, it.dataset.search], needle) : 0]));
+    const posts = kbarPosts.toSorted((a, b) => rank.get(a) - rank.get(b));
+    kbarItems = [...kbarNav, ...posts];
+    kbarList?.append(...posts);
     kbarItems.forEach((it) => {
       const text = (it.dataset.search || it.textContent).toLowerCase();
       const onlySearch = it.classList.contains("kbar-only-search");
@@ -386,7 +405,6 @@
   const searchResults = document.getElementById("searchResults");
   if (searchInput && searchResults) {
     const items = Array.from(searchResults.querySelectorAll(".file-row"));
-    const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const titleCache = items.map((it) => ({
       el: it,
       title: it.querySelector(".name .title")?.textContent || "",
@@ -398,6 +416,9 @@
     const apply = (q) => {
       const needle = q.trim().toLowerCase();
       let count = 0;
+      const rank = new Map(titleCache.map((it) => [it.el,
+        needle ? searchRank([it.title, it.id, it.tags, it.excerpt, it.content], needle) : 0]));
+      searchResults.append(...items.toSorted((a, b) => rank.get(a) - rank.get(b)));
       titleCache.forEach(({ el, title, id, tags, excerpt, content }) => {
         const haystack = (title + " " + id + " " + tags + " " + excerpt + " " + content).toLowerCase();
         const match = !needle || matchesSearch(haystack, needle);

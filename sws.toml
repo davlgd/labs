@@ -18,6 +18,13 @@
 
 [advanced]
 
+# SWS lets browsers keep HTML for a day, which hides new posts from returning
+# readers. Ten minutes covers a visit; then an unchanged page costs a 304.
+# CSS and JS names carry a hash, so they keep their one-year default.
+[[advanced.headers]]
+source = "**/*.html"
+headers = { Cache-Control = "max-age=600" }
+
 # Paths still requested by crawlers after the AstroPaper migration.
 [[advanced.redirects]]
 host = "labs.davlgd.com"

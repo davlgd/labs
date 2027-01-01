@@ -2,7 +2,7 @@ baseURL: https://labs.davlgd.com/
 locale: en-us
 title: davlgd tech blog
 theme: atelier
-enableRobotsTXT: true
+enableRobotsTXT: false  # Serve static/robots.txt with explicit usage preferences.
 enableEmoji: true
 
 frontmatter:

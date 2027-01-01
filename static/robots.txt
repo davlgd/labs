@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: __usage_ai-training
+Allow: /
+
+Sitemap: https://labs.davlgd.com/sitemap.xml

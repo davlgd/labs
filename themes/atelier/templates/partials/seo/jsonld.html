@@ -1,4 +1,4 @@
-{% if page.jsonld %}
+{% if (page.jsonld | length) > 0 %}
 <script type="application/ld+json">
 {{ page.jsonld | safe }}
 </script>

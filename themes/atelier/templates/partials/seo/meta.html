@@ -1,5 +1,11 @@
 <meta name="description" content="{% include "partials/seo/description.html" %}">
+{% if (page.permalink | length) > 0 %}
 <link rel="canonical" href="{{ page.permalink }}">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+{% if page.og_type == "article" %}
+<link rel="alternate" type="text/markdown" href="{{ page.permalink }}index.html.md">
+{% endif %}
+{% endif %}
 <meta name="generator" content="{{ site.generator | default("Verne") }}">
 {% if site.params.themeColor is defined %}
 <meta name="theme-color" content="{{ site.params.themeColor }}">
@@ -9,8 +15,8 @@
 <meta name="author" content="{{ site.params.author.name }}">
 {% endif %}
 {% endif %}
-{% if page.params.draft or page.params.noindex %}
+{% if page.params.draft or page.params.noindex or (page.permalink | length) == 0 %}
 <meta name="robots" content="noindex,nofollow">
 {% else %}
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 {% endif %}

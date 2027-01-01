@@ -723,7 +723,7 @@ const inlines = {
     "blog",
   ],
   "/posts/2027-01-01-ai-ready-cli-manifesto/": [
-    "keyboard",
+    "manifesto",
     "Git",
     "model",
     "agent",
@@ -760,6 +760,7 @@ const flats = new Set([
   "pipeline",
   "model",
   "keyboard",
+  "manifesto",
   "roll",
   "jack",
   "cloudmail",

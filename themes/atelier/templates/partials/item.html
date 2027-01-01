@@ -1,0 +1,5 @@
+<a class="item" href="{{ p.relpermalink }}" data-topics="{{ p.tags | join(",") | lower }}" data-minutes="{{ p.reading_time }}">
+    <time>{{ p.date | format_date("Jan 2, 2006") }}</time>
+    <div><h3>{{ p.title }}</h3><p>{{ p.description }}</p></div>
+    <span class="kind">{{ p.tags[0] }}</span><span class="mins">{{ p.reading_time }} min</span><span class="arrow">↗</span>
+  </a>

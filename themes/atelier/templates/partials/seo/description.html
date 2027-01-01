@@ -1,0 +1,5 @@
+{% if page.term -%}
+Browse {{ page.pages | length }} post{% if (page.pages | length) != 1 %}s{% endif %} about {{ page.term }} by {{ site.params.author.name }}.
+{%- else -%}
+{{ page.description | default(site.params.tagline) }}
+{%- endif -%}

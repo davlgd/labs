@@ -1,0 +1,5 @@
+<svg viewBox="4 3 175 175" xmlns="http://www.w3.org/2000/svg"><defs>
+ <pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1c303b"/></pattern>
+ <pattern id="cut" width="4" height="4" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#1c303b" stroke-width="1"/></pattern>
+ <pattern id="etch" width="3.5" height="4" patternTransform="rotate(-40)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#1c303b" stroke-width="1.5"/></pattern>
+ </defs><g stroke="#1c303b" fill="none" stroke-linejoin="round"><circle cx="69" cy="66" r="54" fill="#b4c7ca" stroke="#1c303b" stroke-width="4"/><circle cx="69" cy="66" r="48" fill="#f7f7ee" stroke="#1c303b" stroke-width="2"/><circle cx="69" cy="66" r="44" fill="url(#dot)" stroke="#1c303b" stroke-width="2"/><path d="M39 59q10 -26 38 -25" fill="none" stroke="#1b1b19" stroke-width="6"/><path d="M105 105l14 14m-5 -3 46 46" fill="none" stroke="#1b1b19" stroke-width="14"/><path d="M112 108l48 48" fill="none" stroke="#b4c7ca" stroke-width="4"/></g></svg>

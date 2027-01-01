@@ -1,0 +1,12 @@
+{% include "partials/_doc_open.html" %}
+{% if page.layout == "projects" %}
+{% include "partials/projects.html" %}
+{% elif page.layout == "plates" %}
+{% include "partials/plates.html" %}
+{% elif page.layout == "search" %}
+{% include "partials/search.html" %}
+{% else %}
+<article><div class="storytop"><h1>{{ page.title }}</h1></div>
+<div class="prose about">{{ page.content }}</div></article>
+{% endif %}
+{% include "partials/_doc_close.html" %}

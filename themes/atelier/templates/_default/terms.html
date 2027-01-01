@@ -1,0 +1,6 @@
+{% include "partials/_doc_open.html" %}
+<div class="bar"><h1>Browse by tag</h1></div>
+<div class="tags">{% for tag in site.popular_tags %}
+  <a href="/tags/{{ tag.name | slugify }}/">{{ tag.name }} <small>{{ tag.count }}</small></a>
+{% endfor %}</div>
+{% include "partials/_doc_close.html" %}

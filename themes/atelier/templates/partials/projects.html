@@ -1,0 +1,7 @@
+<div class="bar"><h1>Open source.</h1><a href="https://github.com/davlgd">GitHub ↗</a></div>
+<div id="github">
+{% for p in site.projects | default(page.params.fallbackProjects) %}
+  <a class="neighbor" href="{{ p.url }}"><strong>{{ p.name }}</strong> <span>{{ p.desc }}</span></a>
+{% endfor %}
+</div>
+<script src="/atelier/projects.js" defer></script>

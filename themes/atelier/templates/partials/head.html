@@ -1,0 +1,40 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.is_home %}{{ site.title }} · Linux, hardware and developer tools by {{ site.params.author.name }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+
+{% include "partials/seo/meta.html" %}
+
+{% include "partials/seo/opengraph.html" %}
+
+{% include "partials/seo/twitter.html" %}
+
+{% include "partials/seo/jsonld.html" %}
+<link rel="stylesheet" href="{{ assets.css_url }}" integrity="{{ assets.css_integrity }}" crossorigin="anonymous">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-400.woff2" crossorigin>
+
+{% if site.params.favicon is defined %}
+<link rel="icon" href="{{ site.params.favicon | relurl }}">
+{% endif %}
+{% if page.has_rss %}
+<link rel="alternate" type="application/rss+xml" href="{{ page.rss_url }}" title="{{ site.title }}">
+{% endif %}
+<script>
+(function () {
+  var mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try {
+    var saved = localStorage.getItem('labs-mode') || localStorage.getItem('blog-theme-tg2');
+    if (saved === 'dark' || saved === 'light') mode = saved;
+  } catch (e) {}
+  document.documentElement.dataset.mode = mode;
+  document.querySelector('meta[name=theme-color]').content = mode === 'dark' ? '#141e25' : '#f4f6f3';
+})();
+</script>
+{% if page.prev_in_section is defined %}{% if page.prev_in_section is not none %}
+<link rel="prev" href="{{ page.prev_in_section.relpermalink }}">
+{% endif %}{% endif %}
+{% if page.next_in_section is defined %}{% if page.next_in_section is not none %}
+<link rel="next" href="{{ page.next_in_section.relpermalink }}">
+{% endif %}{% endif %}
+</head>

@@ -1,0 +1,6 @@
+name: Atelier
+license: MIT
+description: An illustrated journal with six technical plates, a searchable archive and a reading view.
+homepage: https://github.com/davlgd/labs
+tags: [blog, journal]
+features: [blog, tags, search, dark-mode]

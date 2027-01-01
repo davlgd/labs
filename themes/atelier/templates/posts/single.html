@@ -1,0 +1,33 @@
+{% include "partials/_doc_open.html" %}
+<article>
+  <div class="storytop">
+    <div>
+      <div class="rubric">{{ page.tags[0] }}</div>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.params.subtitle | default(page.description) }}</p>
+      <div class="meta"><a rel="author" href="{{ site.params.author.url }}">{{ site.params.author.name }}</a> ·
+        <time datetime="{{ page.date | format_date("2006-01-02T15:04:05Z07:00") }}">{{ page.date | format_date("Jan 2, 2006") }}</time> · {{ page.reading_time }} min read
+      </div>
+    </div>
+  </div>
+  <div class="reading">
+    <aside>
+      <div id="toc"></div>
+      <div class="bytag">{% for tag in page.tags %}<a href="/tags/{{ tag | slugify }}/">{{ tag }}</a>{% endfor %}</div>
+    </aside>
+    <div class="prose">{{ page.content }}</div>
+  </div>
+</article>
+<div class="bar"><h2>Read next</h2><a href="/posts/">All articles →</a></div>
+<div class="rows">
+{% if page.prev_in_section is defined %}{% if page.prev_in_section is not none %}
+  <a class="neighbor" href="{{ page.prev_in_section.relpermalink }}">← {{ page.prev_in_section.title }}</a>
+{% endif %}{% endif %}
+{% if page.next_in_section is defined %}{% if page.next_in_section is not none %}
+  <a class="neighbor" href="{{ page.next_in_section.relpermalink }}">{{ page.next_in_section.title }} →</a>
+{% endif %}{% endif %}
+</div>
+{% if site.params.editBaseUrl is defined %}
+<a class="edit" href="{{ site.params.editBaseUrl }}{{ page.file.path }}">Edit on GitHub ↗</a>
+{% endif %}
+{% include "partials/_doc_close.html" %}

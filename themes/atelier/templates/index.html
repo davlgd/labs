@@ -1,0 +1,8 @@
+{% include "partials/_doc_open.html" %}
+<div class="bar"><h1>Latest articles</h1><a href="/posts/">Archive ↗</a></div>
+<div class="rows" id="articles">
+{% for p in site.posts %}
+{% include "partials/item.html" %}
+{% endfor %}
+</div>
+{% include "partials/_doc_close.html" %}

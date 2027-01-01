@@ -1,0 +1,10 @@
+<div class="bar"><h1>Search</h1><a href="/posts/">Archive →</a></div>
+<label class="searchBox">Find an article<input type="search" id="searchBox" placeholder="Title, tag, command…" autocomplete="off"></label>
+<div id="total" role="status"></div>
+<div class="rows" id="articles">
+{% for p in site.posts %}
+  <div class="result" data-body="{{ p.plain | plainify }}">
+    {% include "partials/item.html" %}
+  </div>
+{% endfor %}
+</div>

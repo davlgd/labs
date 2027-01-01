@@ -1,7 +1,7 @@
 baseURL: https://labs.davlgd.com/
 locale: en-us
 title: davlgd tech blog
-theme: terminal-garden
+theme: atelier
 enableRobotsTXT: true
 enableEmoji: true
 
@@ -24,7 +24,7 @@ params:
   # projectsTopic: showcase  # if set, only repos with this GitHub topic
   tagline: David Legrand’s hands-on experiments with Linux, command-line tools, programming languages and embedded hardware, with code and measurements.
   defaultOgImage: /og-default.png
-  themeColor: "#3b82f6"
+  themeColor: "#141e25"
   author:
     name: David Legrand
     handle: davlgd
@@ -36,7 +36,7 @@ params:
     I was a tech journalist for 20 years and I still see sharing what I learn as a deep commitment.
   whoamiUrl: https://www.davlgd.fr
   editBaseUrl: https://github.com/davlgd/labs/blob/main/content/
-  favicon: favicon.svg
+  favicon: atelier.svg
   socials:
     rss: /index.xml
     github: https://github.com/davlgd

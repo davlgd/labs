@@ -3981,6 +3981,9 @@ img.optical {
   max-width: 69ch;
   margin: 28px auto;
 }
+.about > p {
+  text-wrap: balance;
+}
 .searchBox {
   display: flex;
   align-items: center;

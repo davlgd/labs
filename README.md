@@ -115,3 +115,10 @@ combines that list with a dated local snapshot for languages, licenses
 and last push dates. The snapshot, selected work and release notes in
 `themes/atelier/static/atelier/projects.js` are maintained manually.
 The previous theme remains under `themes/terminal-garden/`.
+
+The [Tools directory](content/tools.md) lists online services independently
+of GitHub. Add an entry to the `tools` front matter with its subdomain
+(`id`), `name`, `category`, `summary` and optional `note`. Put matching
+`<id>.svg` and `<id>-flat.svg` drawings in `themes/atelier/static/atelier/tools/`.
+Verne renders all links at build time. Category filters and counts are
+derived from the entries in the browser.

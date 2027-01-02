@@ -1,0 +1,20 @@
+<div class="toolsHead">
+  <div>
+    <div class="toolsCount">{{ page.params.tools | length }} tools</div>
+    <h1>Online <em>tools.</em></h1>
+  </div>
+  <div class="toolsFilters" role="group" aria-label="Filter by category" hidden></div>
+</div>
+<div class="toolsList">
+{% for tool in page.params.tools %}
+  <a class="toolEntry" href="https://{{ tool.id }}.davlgd.com/" data-category="{{ tool.category }}">
+    <div class="toolArt" aria-hidden="true"
+         style="--engraving: url('/atelier/tools/{{ tool.id }}.svg'); --flat: url('/atelier/tools/{{ tool.id }}-flat.svg')"></div>
+    <div>
+      <h2>{{ tool.name }}</h2>
+      <p>{{ tool.summary }}</p>
+      <div class="toolDomain">{{ tool.id }}.davlgd.com{% if tool.note %}<span> · {{ tool.note }}</span>{% endif %}</div>
+    </div>
+  </a>
+{% endfor %}
+</div>

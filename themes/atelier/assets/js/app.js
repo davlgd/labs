@@ -796,6 +796,34 @@ modeButton.onclick = () => {
 for (const a of $$("header nav a")) {
   if (a.pathname === route) a.setAttribute("aria-current", "page");
 }
+const toolFilters = $(".toolsFilters");
+if (toolFilters) {
+  const entries = $$(".toolEntry");
+  const counts = new Map();
+  for (const { dataset: { category } } of entries) {
+    counts.set(category, (counts.get(category) || 0) + 1);
+  }
+  $(".toolsCount").append(" / " + counts.size + " categories");
+  for (const [label, count] of [["All", entries.length], ...counts]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    const total = document.createElement("span");
+    total.textContent = " " + count;
+    button.append(total);
+    button.setAttribute("aria-pressed", String(label === "All"));
+    button.onclick = () => {
+      for (const item of entries) {
+        item.hidden = label !== "All" && item.dataset.category !== label;
+      }
+      for (const filter of toolFilters.children) {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      }
+    };
+    toolFilters.append(button);
+  }
+  toolFilters.hidden = false;
+}
 document.addEventListener("keydown", (e) => {
   if (e.target.closest("input,textarea,select,[contenteditable]") || $("dialog[open]")) return;
   if (!e.metaKey && !e.ctrlKey && !e.altKey) {
